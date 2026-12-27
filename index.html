@@ -6,213 +6,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DARK BIO ONLINE</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
-
-:root {
-  --bg:#09090f;
-  --card:#14141f;
-  --purple:#9b5cff;
-  --text:#f5f2ff;
-  --muted:#aaa4ba;
-}
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'Vazirmatn',sans-serif;
-}
-header{
- padding:22px 7%;display:flex;justify-content:space-between;
- align-items:center;border-bottom:1px solid #252333;
-}
-.logo{font-size:23px;font-weight:900;color:#b78aff;direction:ltr}
-.logo span{color:white}
-.hero{text-align:center;padding:75px 15px 35px}
-.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 15px}
-.hero h1 span{color:var(--purple)}
-.hero p{color:var(--muted)}
-.search{
- width:min(600px,90%);margin:25px auto;
- display:flex;background:var(--card);border:1px solid #383047;
- border-radius:14px;overflow:hidden;
-}
-.search input{
- flex:1;min-width:0;background:transparent;border:0;
- outline:none;padding:17px;color:white;font:inherit;
-}
-.search button{
- background:var(--purple);color:white;border:0;
- padding:0 22px;cursor:pointer;font:inherit;
-}
-.categories{
- display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
- padding:15px;
-}
-.cat{
- background:#191624;color:#ddd;border:1px solid #30283e;
- padding:10px 19px;border-radius:30px;cursor:pointer;
- font:inherit;transition:.2s;
-}
-.cat.active,.cat:hover{background:var(--purple);color:white}
-.container{max-width:1050px;margin:35px auto;padding:0 18px}
-.section-title{font-size:23px;margin-bottom:20px}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
- gap:17px;
-}
-.bio{
- background:linear-gradient(145deg,#191724,#11111a);
- border:1px solid #30283e;border-radius:17px;
- padding:22px;transition:.25s;
-}
-.bio:hover{transform:translateY(-4px);border-color:var(--purple)}
-.tag{font-size:12px;color:#bd94ff}
-.bio p{font-size:17px;line-height:2;min-height:65px}
-.bio-footer{display:flex;justify-content:space-between;align-items:center}
-.copy{
- background:#8d4cff;color:white;border:0;
- border-radius:9px;padding:9px 16px;cursor:pointer;
- font:inherit;
-}
-.copy:hover{background:#a977ff}
-.empty{color:var(--muted);text-align:center;padding:35px;display:none}
-footer{
- text-align:center;padding:35px 15px;color:var(--muted);
- border-top:1px solid #252333;margin-top:65px;
-}
-footer span{color:#b78aff}
+body{margin:0;background:#090810;color:white;font-family:Tahoma,Arial}
+header{padding:24px 8%;border-bottom:1px solid #292335;display:flex;justify-content:space-between}
+.logo{font-size:23px;font-weight:bold;color:#ad70ff}
+main{max-width:1000px;margin:65px auto;padding:20px;text-align:center}
+h1{font-size:42px}
+h1 span{color:#a76aff}
+p{color:#aaa}
+input{width:90%;max-width:550px;padding:17px;border-radius:12px;border:1px solid #514064;background:#171421;color:white;font-size:16px;margin:25px 0}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;background:#a35bff;color:white;font-weight:bold}
+.filters button{background:#211b2c;border:1px solid #393044}
+.filters button.active{background:#a35bff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:35px}
+.card{background:#171421;border:1px solid #342a43;border-radius:15px;padding:22px;text-align:right}
+.tag{color:#b98aff;font-size:12px}
+.bio{line-height:2;margin:20px 0;min-height:55px}
+.copy{width:100%}
+footer{padding:35px;text-align:center;color:#888}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">DARK BIO <span>ONLINE</span></div>
- <div>🖤</div>
+<div class="logo">DARK BIO ONLINE</div>
+<div>🖤 BIO COLLECTION</div>
 </header>
-
-<section class="hero">
- <h1>دنیای <span>بیوهای خاص</span></h1>
- <p>بیوهای متفاوت برای آدم‌های متفاوت</p>
-
- <div class="search">
-  <input id="search" placeholder="بیوی مورد علاقت رو پیدا کن...">
-  <button onclick="render()">جستجو</button>
- </div>
-</section>
-
-<nav class="categories">
- <button class="cat active" onclick="filter('همه',this)">همه</button>
- <button class="cat" onclick="filter('سنگین',this)">🖤 سنگین</button>
- <button class="cat" onclick="filter('مغرور',this)">👑 مغرور</button>
- <button class="cat" onclick="filter('عاشقانه',this)">❤️ عاشقانه</button>
- <button class="cat" onclick="filter('غمگین',this)">🥀 غمگین</button>
- <button class="cat" onclick="filter('انگلیسی',this)">🌙 انگلیسی</button>
-</nav>
-
-<main class="container">
- <h2 class="section-title">✦ بیوهای منتخب</h2>
- <div class="grid" id="bios"></div>
- <div class="empty" id="empty">بیویی پیدا نشد!</div>
+<main>
+<h1>دنیای <span>بیوهای خاص</span></h1>
+<p>خاص باش، متفاوت باش، خودت باش.</p>
+<input id="search" placeholder="بیوی مورد علاقه ات رو پیدا کن..." oninput="render()">
+<div class="filters" id="filters"></div>
+<h3 style="text-align:right;margin-top:45px">✦ بیوهای منتخب</h3>
+<div class="grid" id="bios"></div>
 </main>
-
-<footer>
- <div class="logo">DARK BIO <span>ONLINE</span></div>
- <p>خاص باش، متفاوت بمون 🖤</p>
- <small>© 2026 DARK BIO ONLINE</small>
-</footer>
-
+<footer>DARK BIO ONLINE · Made with 🖤</footer>
 <script>
 const data=[
- {cat:'سنگین',text:'من برای متفاوت بودن تلاش نمی‌کنم، فقط شبیه بقیه نیستم.'},
- {cat:'سنگین',text:'سکوت من، جواب خیلی از سؤال‌هاست.'},
- {cat:'سنگین',text:'کم حرف می‌زنم، اما بی‌هدف زندگی نمی‌کنم.'},
- {cat:'مغرور',text:'قرار نیست همه منو بفهمن؛ همین کافیه.'},
- {cat:'مغرور',text:'من نسخه تکراری هیچ‌کس نیستم.'},
- {cat:'مغرور',text:'ارزش خودمو می‌دونم؛ نیازی به اثبات ندارم.'},
- {cat:'عاشقانه',text:'بعضی آدم‌ها خودِ آرامش‌اند.'},
- {cat:'عاشقانه',text:'تو قشنگ‌ترین اتفاق ناخواسته زندگی منی.'},
- {cat:'عاشقانه',text:'قلبم آدرس تو رو خوب بلده.'},
- {cat:'غمگین',text:'گاهی سکوت، حرف‌های زیادی برای گفتن داره.'},
- {cat:'غمگین',text:'همه لبخندها نشونه خوشحالی نیستن.'},
- {cat:'غمگین',text:'بعضی خاطره‌ها هیچ‌وقت قدیمی نمی‌شن.'},
- {cat:'انگلیسی',text:'Be your own kind of different.'},
- {cat:'انگلیسی',text:'Silence speaks louder than words.'},
- {cat:'انگلیسی',text:'Create your own story.'},
- {cat:'انگلیسی',text:'Not perfect, just original.'}
+["سنگین","سکوتم، جواب خیلی از سؤال‌هاست."],
+["سنگین","من برای متفاوت بودن تلاش نمی‌کنم؛ فقط شبیه بقیه نیستم."],
+["سنگین","کم حرف می‌زنم، اما بی‌هدف زندگی نمی‌کنم."],
+["مغرور","قرار نیست همه منو بفهمن؛ همین کافیه."],
+["مغرور","ارزش خودمو می‌دونم؛ نیازی به اثبات ندارم."],
+["مغرور","من نسخه تکراری هیچ‌کس نیستم."],
+["عاشقانه","بعضی آدم‌ها خودِ آرامش‌اند."],
+["عاشقانه","تو همون اتفاق قشنگ غیرمنتظره‌ای."],
+["عاشقانه","قلبم آدرس تو رو بلده."],
+["انگلیسی","Silent but unforgettable."],
+["انگلیسی","Born to be different."],
+["انگلیسی","Less talk, more meaning."],
+["انگلیسی","My vibe, my rules."],
+["انگلیسی","Not perfect, just original."],
+["انگلیسی","Dream big. Stay real."],
+["احساسی","گاهی سکوت، بلندترین حرف دنیاست."],
+["احساسی","همه چیز می‌گذره، حتی روزهای سخت."],
+["احساسی","پشت هر لبخند، داستانی هست."],
+["کوتاه","آرام ولی عمیق."],
+["کوتاه","خودِ خودم."],
+["کوتاه","خاص و بی‌تکرار."],
+["کوتاه","کم پیدا، پرمعنا."]
 ];
-
-let selected='همه';
-
+const cats=["همه","سنگین","مغرور","عاشقانه","انگلیسی","احساسی","کوتاه"];
+let current="همه";
+const filters=document.getElementById("filters");
+cats.forEach(c=>{
+let b=document.createElement("button");
+b.textContent=c;
+if(c==="همه")b.classList.add("active");
+b.onclick=()=>{
+current=c;
+document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+render();
+};
+filters.appendChild(b);
+});
 function render(){
- const query=document.getElementById('search').value.toLowerCase();
- const results=data.filter(item=>{
-  const matchCat=selected==='همه'||item.cat===selected;
-  const matchText=item.text.toLowerCase().includes(query);
-  return matchCat&&matchText;
- });
-
- const grid=document.getElementById('bios');
- grid.innerHTML='';
- document.getElementById('empty').style.display=results.length?'none':'block';
-
- results.forEach(item=>{
-  const card=document.createElement('article');
-  card.className='bio';
-
-  const tag=document.createElement('span');
-  tag.className='tag';
-  tag.textContent='✦ '+item.cat;
-
-  const paragraph=document.createElement('p');
-  paragraph.textContent=item.text;
-
-  const footer=document.createElement('div');
-  footer.className='bio-footer';
-
-  const label=document.createElement('small');
-  label.textContent='DARK BIO';
-
-  const button=document.createElement('button');
-  button.className='copy';
-  button.textContent='کپی بیو';
-  button.onclick=()=>{
-   const value=item.text;
-   if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(value).then(()=>{
-     button.textContent='کپی شد ✓';
-     setTimeout(()=>button.textContent='کپی بیو',1300);
-    }).catch(()=>fallbackCopy(value,button));
-   }else fallbackCopy(value,button);
-  };
-
-  footer.append(label,button);
-  card.append(tag,paragraph,footer);
-  grid.appendChild(card);
- });
+let q=document.getElementById("search").value.toLowerCase();
+let items=data.filter(x=>(current==="همه"||x[0]===current)&&x[1].toLowerCase().includes(q));
+document.getElementById("bios").innerHTML="";
+items.forEach(x=>{
+let card=document.createElement("div");
+card.className="card";
+let tag=document.createElement("div");
+tag.className="tag";
+tag.textContent="✦ "+x[0];
+let bio=document.createElement("div");
+bio.className="bio";
+bio.textContent=x[1];
+let btn=document.createElement("button");
+btn.className="copy";
+btn.textContent="📋 کپی بیو";
+btn.onclick=async()=>{
+try{
+await navigator.clipboard.writeText(x[1]);
+btn.textContent="کپی شد ✓";
+setTimeout(()=>btn.textContent="📋 کپی بیو",1500);
+}catch(e){
+btn.textContent="کپی نشد";
 }
-
-function fallbackCopy(value,button){
- const area=document.createElement('textarea');
- area.value=value;
- document.body.appendChild(area);
- area.select();
- try{
-  document.execCommand('copy');
-  button.textContent='کپی شد ✓';
- }catch(e){
-  button.textContent='کپی نشد';
- }
- area.remove();
- setTimeout(()=>button.textContent='کپی بیو',1300);
+};
+card.append(tag,bio,btn);
+document.getElementById("bios").appendChild(card);
+});
+if(!items.length)document.getElementById("bios").textContent="بیویی پیدا نشد!";
 }
-
-function filter(category,button){
- selected=category;
- document.querySelectorAll('.cat').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
- render();
-}
-
-document.getElementById('search').addEventListener('input',render);
 render();
 </script>
 </body>
